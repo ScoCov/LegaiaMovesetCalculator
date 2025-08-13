@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legaia Move Sets</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <div id="HeaderContainer" class="FlexV Container-Style-Dark WFit" style="margin-right: auto; margin-left: auto;">
+        <h2 class="Flex-Center WFit">THE LEGEND OF LEGAIA </h2>
+        <h3 class="Flex-Center WFit">MOVESET MANAGER</h3>
+    </div>
+
+    <div id="SaveContainer" class="FlexV Container-Style-Dark Flex-Center">
+        <h3 class="Flex-Center">Save/Load Data</h3>
+        <label for="fileInput">Copy+Paste JSON Contents here:</label>
+        <input id="fileInput" type="text" onchange="HandleTextChange()"/>
+        <button class="Flex-Center Button-Dark" onclick="HandleTextChange()">Load Data</button>
+        <sub class="Flex-Center">Uses JSON file format.</sub>
+        <button id="fileDownload" class="Button-Dark Flex-Center"><a>Download Save File</a></button>
+    </div>
+    <div class="FlexH Container-Style-Dark VFit Flex-Center" style="width: fit-content">
+        <fieldset>
+            <p class="Flex-Center-Top">Show Character</p>
+            <div class="FlexH">
+                <div class="FlexV" style="margin-left: 0.2rem; margin-right:0.2rem;">
+                    <label class="Flex-Center-Top" for="VahnCheck">Vahn</label>
+                    <input class="Flex-Center" type="checkbox" name="heroCheck" id="VahnCheck" checked onclick="HeroCheck('Vahn')">
+                </div>
+                <div class="FlexV" style="margin-left: 0.2rem; margin-right:0.1rem;">
+                    <label class="Flex-Center-Top" for="NoaCheck">Noa</label>
+                    <input class="Flex-Center" type="checkbox" name="heroCheck" id="NoaCheck" checked onclick="HeroCheck('Noa')">
+                </div>            
+                <div class="FlexV" style="margin-left: 0.2rem; margin-right:0.2rem;">
+                    <label class="Flex-Center-Top" for="GalaCheck">Gala</label>
+                    <input class="Flex-Center" type="checkbox" name="heroCheck" id="GalaCheck" checked onclick="HeroCheck('Gala')">
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <!-- CHARACTER: Vahn -->
+    <div id="HeroContainer" class="Flex-Center">
+        <div id="Vahn" class="Container-Style-Dark Hero FlexV Flex-Center-Top VahnImg">
+            <!-- HANDEDNESS -->
+            
+            <data style="display: none;" class="Handedness">Right</data>
+            <h3 class="HeroName WFit Flex-Center">Vahn</h3>
+            <div class="MoveGenerator Container-Style-Light FlexV">
+                <h4 class="Flex-Center WFit VFit">Move Generator</h4>
+                <fieldset class="FlexV VFit" name="movegen"> 
+                    <legend>Settings</legend>
+                    <div class="FlexH">
+                        <label for="moveCount">Move Slots Available [3-9]</label>
+                        <input value="3" name="moveCount" type="number" min="3" max="9" class="MoveCountInput Container-Style-Dark" />
+                    </div>
+                    <!-- CHANGE NAME -->
+                    <button class="Button-Dark Flex-Center" onclick="GenerateMove('Vahn')" value="Vahn">Generate Move</button>
+                </fieldset>
+                <div class="MoveOutputField Container-Style-Dark FlexV">
+                    <div class="FlexH Generated">
+                        <p>Generated Move: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                    <div class="FlexH Constructed">
+                        <p>Moves Used: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="Container-Style-Light MoveSetsContainer">
+                <div class="MoveSetControl">
+                    <button class="Button-Dark" name="Vahn" onclick="ClearAllMoves(event)">Clear All</button>
+                </div>
+                <h4 class="Flex-Center WFit VFit">Move Sets</h4>
+                <fieldset class="FlexV" name="moveUpdater">
+                    <legend>Manual Move Update</legend>
+                    <div class="FlexH" >
+                        <p>Enter Move: </p>
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Vahn">Left</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Vahn">Right</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Vahn">Down</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Vahn">Up</button>
+                    </div>
+                    <div class="FlexH Flex-Center">
+                        <p class="ManualMoveOutput"></p>
+                        <button class="MoveButton Button-Dark VFit" style='margin-top: -0.2rem; margin-left: 0.2rem;' onclick="ManualMove(event)" name="Vahn">Clear</button>
+                    </div>
+                    <div class="FlexH Flex-Center VFit">
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Vahn" >HyperArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Vahn">MartialArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Vahn">NoCombos</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Vahn">Remove</button>
+                    </div>
+                </fieldset>
+                <div class="FlexH Container-Style-Dark MoveColumns">
+                    <div class="ThreeMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FourMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FiveMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- CHARACTER: NOA -->
+        <div id="Noa" class="Container-Style-Dark Hero FlexV Flex-Center-Top NoaImg">
+            <!-- HANDEDNESS -->
+            
+            <data style="display: none;" class="Handedness">Left</data>
+            <h3 class="HeroName WFit Flex-Center">Noa</h3>
+            <div class="MoveGenerator Container-Style-Light FlexV">
+                <h4 class="Flex-Center WFit VFit">Move Generator</h4>
+                <fieldset class="FlexV VFit" name="movegen"> 
+                    <legend>Settings</legend>
+                    <div class="FlexH">
+                        <label for="moveCount">Move Slots Available [3-9]</label>
+                        <input value="3" name="moveCount" type="number" min="3" max="9" class="MoveCountInput Container-Style-Dark" />
+                    </div>
+                    <!-- CHANGE NAME -->
+                    <button class="Button-Dark Flex-Center" onclick="GenerateMove('Noa')" value="Noa">Generate Move</button>
+                </fieldset>
+                <div class="MoveOutputField Container-Style-Dark FlexV">
+                    <div class="FlexH Generated">
+                        <p>Generated Move: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                    <div class="FlexH Constructed">
+                        <p>Moves Used: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="Container-Style-Light MoveSetsContainer">
+                <div class="MoveSetControl">
+                    <button class="Button-Dark" name="Noa" onclick="ClearAllMoves(event)">Clear All</button>
+                </div>
+                <h4 class="Flex-Center WFit VFit">Move Sets</h4>
+                <fieldset class="FlexV" name="moveUpdater">
+                    <legend>Manual Move Update</legend>
+                    <div class="FlexH" >
+                        <p>Enter Move: </p>
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Noa">Left</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Noa">Right</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Noa">Down</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Noa">Up</button>
+                    </div>
+                    <div class="FlexH Flex-Center">
+                        <p class="ManualMoveOutput"></p>
+                        <button class="MoveButton Button-Dark VFit" style='margin-top: -0.2rem; margin-left: 0.2rem;' onclick="ManualMove(event)" name="Noa">Clear</button>
+                    </div>
+                    <div class="FlexH Flex-Center VFit">
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Noa" >HyperArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Noa">MartialArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Noa">NoCombos</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Noa">Remove</button>
+                    </div>
+                </fieldset>
+                <div class="FlexH Container-Style-Dark MoveColumns">
+                    <div class="ThreeMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FourMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FiveMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHARACTER: Gala -->
+        <div id="Gala" class="Container-Style-Dark Hero FlexV Flex-Center-Top GalaImg">
+            <!-- HANDEDNESS -->
+            
+            <data style="display: none;" class="Handedness">Right</data>
+            <h3 class="HeroName WFit Flex-Center">Gala</h3>
+            <div class="MoveGenerator Container-Style-Light FlexV">
+                <h4 class="Flex-Center WFit VFit">Move Generator</h4>
+                <fieldset class="FlexV VFit" name="movegen"> 
+                    <legend>Settings</legend>
+                    <div class="FlexH">
+                        <label for="moveCount">Move Slots Available [3-9]</label>
+                        <input value="3" name="moveCount" type="number" min="3" max="9" class="MoveCountInput Container-Style-Dark" />
+                    </div>
+                    <!-- CHANGE NAME -->
+                    <button class="Button-Dark Flex-Center" onclick="GenerateMove('Gala')" value="Gala">Generate Move</button>
+                </fieldset>
+                <div class="MoveOutputField Container-Style-Dark FlexV">
+                    <div class="FlexH Generated">
+                        <p>Generated Move: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                    <div class="FlexH Constructed">
+                        <p>Moves Used: </p>
+                        <p class="MoveOutput"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="Container-Style-Light MoveSetsContainer">
+                <div class="MoveSetControl">
+                    <button class="Button-Dark" name="Gala" onclick="ClearAllMoves(event)">Clear All</button>
+                </div>
+                <h4 class="Flex-Center WFit VFit">Move Sets</h4>
+                <fieldset class="FlexV" name="moveUpdater">
+                    <legend>Manual Move Update</legend>
+                    <div class="FlexH" >
+                        <p>Enter Move: </p>
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Gala">Left</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Gala">Right</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Gala">Down</button>
+                        <button class="MoveButton Button-Dark" onclick="ManualMove(event)" name="Gala">Up</button>
+                    </div>
+                    <div class="FlexH Flex-Center">
+                        <p class="ManualMoveOutput"></p>
+                        <button class="MoveButton Button-Dark VFit" style='margin-top: -0.2rem; margin-left: 0.2rem;' onclick="ManualMove(event)" name="Gala">Clear</button>
+                    </div>
+                    <div class="FlexH Flex-Center VFit">
+                        <!-- CHANGE NAME -->
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Gala" >HyperArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Gala">MartialArts</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Gala">NoCombos</button>
+                        <button class="MoveButton Button-Dark" onclick="UpdateMovesWithManual(event)" name="Gala">Remove</button>
+                    </div>
+                </fieldset>
+                <div class="FlexH Container-Style-Dark MoveColumns">
+                    <div class="ThreeMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FourMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                    <div class="FiveMove MoveContainer">
+                        <!-- Dynamically Add -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
